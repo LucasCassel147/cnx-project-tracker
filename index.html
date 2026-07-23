@@ -5,20 +5,21 @@
 <script>
 (function(){
   var PW = "C31N64X97";
-  var ok = sessionStorage.getItem("cnxAuth") === PW;
+  var ok = false;
+  try { ok = sessionStorage.getItem("cnxAuth") === PW; } catch(e) { ok = false; }
   while(!ok){
     var input = prompt("Enter password to access CNX Project Tracker:");
     if(input === null){
       document.write("<h2 style=\"font-family:sans-serif;padding:40px;\">Access denied.</h2>");
       document.close();
-      throw new Error("Access denied");
+      return;
     }
     if(input === PW){
-      sessionStorage.setItem("cnxAuth", PW);
+      try { sessionStorage.setItem("cnxAuth", PW); } catch(e) {}
       ok = true;
     }
   }
-    document.documentElement.setAttribute("style", "display:block !important");
+  document.documentElement.setAttribute("style", "display:block !important");
 })();
 </script>
     <meta charset="UTF-8">
