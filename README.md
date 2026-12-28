@@ -1,2 +1,2 @@
-# cnx-project-tracker
-CNX Construction Project Tracker
+# cnx
+CNX Construction 
